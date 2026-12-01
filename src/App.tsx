@@ -10,12 +10,20 @@ import { Navbar } from './components/Navbar';
 import { ProcessSection } from './components/ProcessSection';
 import { SolutionsSection } from './components/SolutionsSection';
 import { SurveyModal } from './components/SurveyModal';
+import { UpdateSoonPage } from './components/UpdateSoonPage';
 import { WhyChooseSection } from './components/WhyChooseSection';
 import { SurveyPrefill } from './utils/whatsapp';
+
+// Set to false when ready to publish the full website
+const SHOW_UPDATE_SOON = true;
 
 export function App() {
   const [surveyModalOpen, setSurveyModalOpen] = useState(false);
   const [surveyPrefill, setSurveyPrefill] = useState<SurveyPrefill | undefined>(undefined);
+
+  if (SHOW_UPDATE_SOON) {
+    return <UpdateSoonPage />;
+  }
 
   const openSurveyModal = (prefill?: SurveyPrefill) => {
     setSurveyPrefill(prefill);
