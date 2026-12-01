@@ -13,61 +13,51 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
   return (
     <a href="#home" className="group inline-flex items-center gap-3 focus:outline-none">
-      <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-900 shadow-md ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105">
-        <svg
-          viewBox="0 0 48 48"
-          className="h-8 w-8"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          {/* Rising Solar Sun */}
-          <circle cx="24" cy="18" r="7" fill="#FACC15" />
-          <path
-            d="M24 6V9M13.4 10.4L15.6 12.6M34.6 10.4L32.4 12.6M9 20H12M36 20H39"
-            stroke="#FACC15"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          {/* Photovoltaic Panel Grid */}
-          <path
-            d="M8 38L14.5 26H33.5L40 38H8Z"
-            fill="#16A34A"
-            stroke="#FFFFFF"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M15 26L13 38M24 26V38M33 26L35 38M11.5 32H36.5"
-            stroke="#FFFFFF"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-          />
-        </svg>
+      {/* Official Circular Lightning & Solar Panel Emblem */}
+      <div
+        className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl p-1.5 transition-transform duration-300 group-hover:scale-105 ${
+          isLight
+            ? 'bg-white shadow-lg ring-1 ring-white/25'
+            : 'bg-white shadow-sm ring-1 ring-slate-200/90'
+        }`}
+      >
+        <img
+          src="/logo.svg"
+          alt="Ramesh Solar Energy emblem"
+          className="h-full w-full object-contain"
+        />
       </div>
 
-      <div className="flex flex-col leading-tight">
+      {/* Official Tricolor Condensed Wordmark: RAMESH (Gold) SOLAR (Green) / ENERGY (Blue) */}
+      <div className="flex flex-col items-center leading-none">
+        <div className="font-brand flex items-baseline gap-1.5 text-[20px] font-bold uppercase tracking-wide sm:text-[22px]">
+          <span
+            className={isLight ? 'text-solar-yellow-400 drop-shadow-sm' : 'text-[#D99422]'}
+          >
+            RAMESH
+          </span>
+          <span
+            className={isLight ? 'text-solar-green-500 drop-shadow-sm' : 'text-[#2E7D32]'}
+          >
+            SOLAR
+          </span>
+        </div>
+
         <span
-          className={`font-display text-lg font-bold tracking-tight transition-colors ${
-            isLight ? 'text-white' : 'text-navy-900'
+          className={`font-brand mt-0.5 text-[17px] font-bold uppercase tracking-[0.12em] sm:text-[18px] ${
+            isLight ? 'text-sky-300 drop-shadow-sm' : 'text-[#2B5797]'
           }`}
         >
-          Ramesh Solar <span className="text-solar-green-500">Energy</span>
+          ENERGY
         </span>
-        <span
-          className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${
-            isLight ? 'text-solar-yellow-400' : 'text-solar-green-700'
-          }`}
-        >
-          Bright Future Solar
-        </span>
+
         {showTagline && (
           <span
-            className={`mt-0.5 text-[11px] ${
+            className={`mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${
               isLight ? 'text-slate-300' : 'text-slate-500'
             }`}
           >
-            Clean Energy. Lower Bills. Better Tomorrow.
+            Bright Future Solar
           </span>
         )}
       </div>
