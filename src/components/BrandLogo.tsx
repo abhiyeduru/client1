@@ -12,25 +12,10 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   const isLight = variant === 'light';
 
   return (
-    <a href="#home" className="group inline-flex items-center gap-3 focus:outline-none">
-      {/* Official Circular Lightning & Solar Panel Emblem */}
-      <div
-        className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl p-1.5 transition-transform duration-300 group-hover:scale-105 ${
-          isLight
-            ? 'bg-white shadow-lg ring-1 ring-white/25'
-            : 'bg-white shadow-sm ring-1 ring-slate-200/90'
-        }`}
-      >
-        <img
-          src="/logo.svg"
-          alt="Ramesh Solar Energy emblem"
-          className="h-full w-full object-contain"
-        />
-      </div>
-
+    <a href="#home" className="group inline-flex items-center focus:outline-none">
       {/* Official Tricolor Condensed Wordmark: RAMESH (Gold) SOLAR (Green) / ENERGY (Blue) */}
-      <div className="flex flex-col items-center leading-none">
-        <div className="font-brand flex items-baseline gap-1.5 text-[20px] font-bold uppercase tracking-wide sm:text-[22px]">
+      <div className="flex flex-col items-center leading-none transition-transform duration-300 group-hover:scale-[1.02]">
+        <div className="font-brand flex items-baseline gap-1.5 text-[22px] font-bold uppercase tracking-wide sm:text-[24px]">
           <span
             className={isLight ? 'text-solar-yellow-400 drop-shadow-sm' : 'text-[#D99422]'}
           >
@@ -44,7 +29,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         </div>
 
         <span
-          className={`font-brand mt-0.5 text-[17px] font-bold uppercase tracking-[0.12em] sm:text-[18px] ${
+          className={`font-brand mt-0.5 text-[18px] font-bold uppercase tracking-[0.14em] sm:text-[20px] ${
             isLight ? 'text-sky-300 drop-shadow-sm' : 'text-[#2B5797]'
           }`}
         >
